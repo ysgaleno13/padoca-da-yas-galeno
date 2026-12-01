@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Produtos | Padoca da Yas Galeno</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'loja/css/site.css' %}"
+    >
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a
+                class="marca"
+                href="{% url 'loja:inicio' %}"
+            >
+                <span class="marca-simbolo">P</span>
+
+                <span class="marca-texto">
+                    <strong>Padoca</strong>
+                    <small>da Yas Galeno</small>
+                </span>
+            </a>
+
+            <nav
+                class="navegacao"
+                aria-label="Navegação principal"
+            >
+                <a href="{% url 'loja:inicio' %}">
+                    Início
+                </a>
+
+                <a
+                    class="ativo"
+                    href="{% url 'loja:catalogo' %}"
+                >
+                    Produtos
+                </a>
+
+                <span>Meu pedido</span>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="catalogo-hero">
+            <div class="container">
+
+                <span class="catalogo-etiqueta">
+                    Nossa vitrine
+                </span>
+
+                <h1>Cardápio da Padoca</h1>
+
+                <p>
+                    Escolha entre os produtos disponíveis
+                    e encontre seus favoritos por categoria.
+                </p>
+
+            </div>
+        </section>
+
+
+        <section class="catalogo-conteudo">
+            <div class="container">
+
+                <nav
+                    class="filtros"
+                    aria-label="Filtrar produtos por categoria"
+                >
+
+                    <a
+                        href="{% url 'loja:catalogo' %}"
+                        class="{% if not categoria_selecionada %}ativo{% endif %}"
+                    >
+                        Todos
+                    </a>
+
+                    {% for categoria in categorias %}
+                        <a
+                            href="{% url 'loja:catalogo' %}?categoria={{ categoria.slug }}"
+                            class="{% if categoria_selecionada == categoria %}ativo{% endif %}"
+                        >
+                            {{ categoria.nome }}
+                        </a>
+                    {% endfor %}
+
+                </nav>
+
+
+                <div class="catalogo-resumo">
+
+                    <strong>
+                        {{ produtos|length }}
+                    </strong>
+
+                    <span>
+                        produto{{ produtos|length|pluralize:"s" }}
+                        disponível{{ produtos|length|pluralize:"is" }}
+                    </span>
+
+                </div>
+
+
+                <div class="grade-produtos">
+
+                    {% for produto in produtos %}
+
+                        <article class="produto-card">
+
+                            <a
+                                class="produto-card-link"
+                                href="{% url 'loja:detalhe_produto' produto.slug %}"
+                            >
+
+                                <p class="produto-categoria">
+                                    {{ produto.categoria.nome }}
+                                </p>
+
+                                <h2>
+                                    {{ produto.nome }}
+                                </h2>
+
+                                <p>
+                                    {{ produto.descricao|default:"Produto da Padoca." }}
+                                </p>
+
+                                <p class="produto-preco">
+                                    R$ {{ produto.preco }}
+                                </p>
+
+                            </a>
+
+                        </article>
+
+                    {% empty %}
+
+                        <p>
+                            Nenhum produto disponível nesta categoria.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Pedido confirmado | Padoca da Yas Galeno</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'loja/css/site.css' %}"
+    >
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a
+                class="marca"
+                href="{% url 'loja:inicio' %}"
+            >
+                <span class="marca-simbolo">P</span>
+
+                <span class="marca-texto">
+                    <strong>Padoca</strong>
+                    <small>da Yas Galeno</small>
+                </span>
+            </a>
+
+            <nav
+                class="navegacao"
+                aria-label="Navegação principal"
+            >
+                <a href="{% url 'loja:inicio' %}">
+                    Início
+                </a>
+
+                <a href="{% url 'loja:catalogo' %}">
+                    Produtos
+                </a>
+
+                <span class="ativo">
+                    Pedido confirmado
+                </span>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="sucesso-pagina">
+
+        <div class="container">
+
+            <section class="sucesso-card">
+
+                <span class="sucesso-icone">
+                    ✓
+                </span>
+
+                <span class="catalogo-etiqueta">
+                    Pedido confirmado
+                </span>
+
+                <h1>
+                    Obrigada, {{ pedido.nome_cliente }}!
+                </h1>
+
+                <p class="sucesso-introducao">
+                    Seu pedido foi registrado.
+                    Guarde o código abaixo para identificar
+                    a retirada na Padoca.
+                </p>
+
+
+                <div class="codigo-pedido">
+
+                    <small>
+                        Código do pedido
+                    </small>
+
+                    <strong>
+                        {{ pedido.codigo }}
+                    </strong>
+
+                </div>
+
+
+                <div class="sucesso-dados">
+
+                    <div>
+                        <span>Retirada</span>
+
+                        <strong>
+                            {{ pedido.data_retirada|date:"d/m/Y" }}
+                            às
+                            {{ pedido.horario_retirada|time:"H:i" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Status</span>
+
+                        <strong>
+                            {{ pedido.get_status_display }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Total</span>
+
+                        <strong>
+                            R$ {{ pedido.valor_total }}
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="sucesso-itens">
+
+                    <h2>Itens do pedido</h2>
+
+                    {% for item in pedido.itens.all %}
+
+                        <div class="sucesso-item">
+
+                            <div>
+                                <strong>
+                                    {{ item.nome_produto }}
+                                </strong>
+
+                                <small>
+                                    {{ item.quantidade }}
+                                    × R$ {{ item.preco_unitario }}
+                                </small>
+                            </div>
+
+                            <span>
+                                R$ {{ item.subtotal }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                {% if pedido.observacoes %}
+
+                    <div class="sucesso-observacoes">
+
+                        <span>
+                            Observações
+                        </span>
+
+                        <p>
+                            {{ pedido.observacoes }}
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="sucesso-acoes">
+
+                    <a
+                        class="botao botao-principal"
+                        href="{% url 'loja:catalogo' %}"
+                    >
+                        Fazer novo pedido
+                    </a>
+
+                    <a
+                        class="botao botao-secundario"
+                        href="{% url 'loja:inicio' %}"
+                    >
+                        Voltar ao início
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

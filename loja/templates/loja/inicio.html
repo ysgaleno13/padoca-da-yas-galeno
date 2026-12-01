@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Padoca da Yas Galeno</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'loja/css/site.css' %}"
+    >
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a
+                class="marca"
+                href="{% url 'loja:inicio' %}"
+            >
+                <span class="marca-simbolo">P</span>
+
+                <span class="marca-texto">
+                    <strong>Padoca</strong>
+                    <small>da Yas Galeno</small>
+                </span>
+            </a>
+
+            <nav
+                class="navegacao"
+                aria-label="Navegação principal"
+            >
+                <a
+                    class="ativo"
+                    href="{% url 'loja:inicio' %}"
+                >
+                    Início
+                </a>
+
+                <a href="{% url 'loja:catalogo' %}">
+                    Produtos
+                </a>
+
+                <a href="{% url 'loja:pedido_consulta' %}">
+                    Meu pedido
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="container hero-conteudo">
+
+                <div class="hero-texto">
+
+                    <span class="hero-etiqueta">
+                        Feito hoje, para retirar sem fila
+                    </span>
+
+                    <h1>
+                        Pão quentinho.<br>
+                        Pedido pronto.<br>
+                        <span>Sem fila.</span>
+                    </h1>
+
+                    <p>
+                        Escolha seus produtos favoritos,
+                        faça seu pedido e retire na Padoca
+                        no horário combinado.
+                    </p>
+
+                    <div class="hero-acoes">
+
+                        <a
+                            class="botao botao-principal"
+                            href="#destaques"
+                        >
+                            Ver destaques
+                        </a>
+
+                        <a
+                            class="botao botao-secundario"
+                            href="#como-funciona"
+                        >
+                            Como funciona
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="hero-destaque"
+                    aria-label="Destaque da Padoca"
+                >
+
+                    <span class="hero-destaque-icone">
+                        ☀
+                    </span>
+
+                    <strong>Forno do dia</strong>
+
+                    <p>
+                        Produtos preparados para você
+                        escolher antes de sair de casa.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section
+            id="destaques"
+            class="secao-destaques"
+        >
+
+            <h2>Destaques da Padoca</h2>
+
+            <div class="grade-produtos">
+
+                {% for produto in produtos_destaque %}
+
+                    <article class="produto-card">
+
+                        <a
+                            class="produto-card-link"
+                            href="{% url 'loja:detalhe_produto' produto.slug %}"
+                        >
+
+                            <p class="produto-categoria">
+                                {{ produto.categoria.nome }}
+                            </p>
+
+                            <h3>
+                                {{ produto.nome }}
+                            </h3>
+
+                            <p>
+                                {{ produto.descricao|default:"Produto da Padoca." }}
+                            </p>
+
+                            <p class="produto-preco">
+                                R$ {{ produto.preco }}
+                            </p>
+
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <p>
+                        Nenhum produto em destaque disponível
+                        no momento.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section
+            id="como-funciona"
+            class="como-funciona"
+        >
+
+            <div class="container">
+
+                <div class="secao-cabecalho">
+
+                    <span>
+                        Seu pedido sem complicação
+                    </span>
+
+                    <h2>
+                        Escolha. Agende. Retire.
+                    </h2>
+
+                    <p>
+                        A Padoca organiza seu pedido antes
+                        da sua chegada para tornar a retirada
+                        mais rápida e evitar filas.
+                    </p>
+
+                </div>
+
+
+                <div class="passos">
+
+                    <article class="passo">
+
+                        <span class="passo-numero">
+                            01
+                        </span>
+
+                        <h3>Escolha</h3>
+
+                        <p>
+                            Consulte os produtos disponíveis
+                            e monte seu pedido online.
+                        </p>
+
+                    </article>
+
+
+                    <article class="passo">
+
+                        <span class="passo-numero">
+                            02
+                        </span>
+
+                        <h3>Agende</h3>
+
+                        <p>
+                            Escolha o melhor horário para
+                            retirar o pedido na Padoca.
+                        </p>
+
+                    </article>
+
+
+                    <article class="passo">
+
+                        <span class="passo-numero">
+                            03
+                        </span>
+
+                        <h3>Retire</h3>
+
+                        <p>
+                            Passe na Padoca no horário
+                            combinado e retire seu pedido
+                            sem enfrentar fila.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

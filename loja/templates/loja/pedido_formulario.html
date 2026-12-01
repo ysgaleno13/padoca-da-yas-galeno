@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Finalizar pedido | Padoca da Yas Galeno</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'loja/css/site.css' %}"
+    >
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a
+                class="marca"
+                href="{% url 'loja:inicio' %}"
+            >
+                <span class="marca-simbolo">P</span>
+
+                <span class="marca-texto">
+                    <strong>Padoca</strong>
+                    <small>da Yas Galeno</small>
+                </span>
+            </a>
+
+            <nav
+                class="navegacao"
+                aria-label="Navegação principal"
+            >
+                <a href="{% url 'loja:inicio' %}">
+                    Início
+                </a>
+
+                <a href="{% url 'loja:catalogo' %}">
+                    Produtos
+                </a>
+
+                <a
+                    class="ativo"
+                    href="{% url 'loja:carrinho_detalhe' %}"
+                >
+                    Meu pedido
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="pedido-hero">
+            <div class="container">
+
+                <span class="catalogo-etiqueta">
+                    Última etapa
+                </span>
+
+                <h1>Agende sua retirada</h1>
+
+                <p>
+                    Informe seus dados e escolha quando deseja
+                    retirar o pedido na Padoca.
+                </p>
+
+            </div>
+        </section>
+
+
+        <section class="pedido-conteudo">
+            <div class="container pedido-grid">
+
+                <form
+                    class="pedido-formulario"
+                    method="post"
+                    novalidate
+                >
+                    {% csrf_token %}
+
+                    <div class="formulario-cabecalho">
+                        <h2>Dados para retirada</h2>
+
+                        <p>
+                            Usaremos essas informações apenas
+                            para identificar seu pedido.
+                        </p>
+                    </div>
+
+
+                    {% if formulario.non_field_errors %}
+
+                        <div class="formulario-erros">
+                            {{ formulario.non_field_errors }}
+                        </div>
+
+                    {% endif %}
+
+
+                    {% for campo in formulario %}
+
+                        <div class="campo-formulario">
+
+                            <label for="{{ campo.id_for_label }}">
+                                {{ campo.label }}
+                            </label>
+
+                            {{ campo }}
+
+                            {% if campo.help_text %}
+                                <small>
+                                    {{ campo.help_text }}
+                                </small>
+                            {% endif %}
+
+                            {% if campo.errors %}
+                                <div class="campo-erros">
+                                    {{ campo.errors }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+
+                    <div class="pedido-acoes">
+
+                        <a
+                            class="botao botao-secundario"
+                            href="{% url 'loja:carrinho_detalhe' %}"
+                        >
+                            Voltar ao carrinho
+                        </a>
+
+                        <button
+                            class="botao botao-principal"
+                            type="submit"
+                        >
+                            Confirmar pedido
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <aside class="pedido-resumo">
+
+                    <span>Resumo do pedido</span>
+
+                    <div class="pedido-resumo-itens">
+
+                        {% for item in carrinho %}
+
+                            <div class="pedido-resumo-item">
+
+                                <div>
+                                    <strong>
+                                        {{ item.produto.nome }}
+                                    </strong>
+
+                                    <small>
+                                        {{ item.quantidade }}
+                                        × R$ {{ item.preco }}
+                                    </small>
+                                </div>
+
+                                <span>
+                                    R$ {{ item.subtotal }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="pedido-resumo-total">
+                        <span>Total</span>
+
+                        <strong>
+                            R$ {{ carrinho.total }}
+                        </strong>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

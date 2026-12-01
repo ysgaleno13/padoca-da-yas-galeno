@@ -1,0 +1,213 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Seu carrinho | Padoca da Yas Galeno</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'loja/css/site.css' %}"
+    >
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a
+                class="marca"
+                href="{% url 'loja:inicio' %}"
+            >
+                <span class="marca-simbolo">P</span>
+
+                <span class="marca-texto">
+                    <strong>Padoca</strong>
+                    <small>da Yas Galeno</small>
+                </span>
+            </a>
+
+            <nav
+                class="navegacao"
+                aria-label="Navegação principal"
+            >
+                <a href="{% url 'loja:inicio' %}">
+                    Início
+                </a>
+
+                <a href="{% url 'loja:catalogo' %}">
+                    Produtos
+                </a>
+
+                <a
+                    class="ativo"
+                    href="{% url 'loja:carrinho_detalhe' %}"
+                >
+                    Meu pedido
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="carrinho-hero">
+            <div class="container">
+
+                <span class="catalogo-etiqueta">
+                    Seu pedido
+                </span>
+
+                <h1>Seu carrinho</h1>
+
+                <p>
+                    Confira os produtos escolhidos antes
+                    de avançar para a retirada.
+                </p>
+
+            </div>
+        </section>
+
+
+        <section class="carrinho-conteudo">
+            <div class="container">
+
+                {% if carrinho|length %}
+
+                    <div class="carrinho-grid">
+
+                        <div class="carrinho-itens">
+
+                            {% for item in carrinho %}
+
+                                <article class="carrinho-item">
+
+                                    <div class="carrinho-item-info">
+
+                                        <span class="produto-categoria">
+                                            {{ item.produto.categoria.nome }}
+                                        </span>
+
+                                        <h2>
+                                            {{ item.produto.nome }}
+                                        </h2>
+
+                                        <p>
+                                            {{ item.quantidade }}
+                                            × R$ {{ item.preco }}
+                                        </p>
+
+                                    </div>
+
+
+                                    <div class="carrinho-item-valores">
+
+                                        <strong>
+                                            R$ {{ item.subtotal }}
+                                        </strong>
+
+                                        <form
+                                            action="{% url 'loja:carrinho_remover' item.produto.id %}"
+                                            method="post"
+                                        >
+                                            {% csrf_token %}
+
+                                            <button
+                                                class="botao-remover"
+                                                type="submit"
+                                            >
+                                                Remover
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+
+                        <aside class="carrinho-resumo">
+
+                            <span>Resumo</span>
+
+                            <div class="resumo-linha">
+
+                                <span>Itens</span>
+
+                                <strong>
+                                    {{ carrinho|length }}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="resumo-total">
+
+                                <span>Total</span>
+
+                                <strong>
+                                    R$ {{ carrinho.total }}
+                                </strong>
+
+                            </div>
+
+
+                            <a
+                                class="botao botao-principal"
+                                href="{% url 'loja:pedido_criar' %}"
+                            >
+                                Avançar para pedido
+                            </a>
+
+                        </aside>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="carrinho-vazio">
+
+                        <span class="carrinho-vazio-simbolo">
+                            P
+                        </span>
+
+                        <h2>
+                            Seu carrinho está vazio.
+                        </h2>
+
+                        <p>
+                            Escolha seus produtos favoritos
+                            para começar o pedido.
+                        </p>
+
+                        <a
+                            class="botao botao-principal"
+                            href="{% url 'loja:catalogo' %}"
+                        >
+                            Ver produtos
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

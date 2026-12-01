@@ -1,0 +1,49 @@
+# Ambiente virtual
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+
+# Arquivos enviados pelos usuários
+media/
+
+# Arquivos estáticos coletados para produção
+staticfiles/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Cobertura e testes
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.temp
+~*

@@ -1,0 +1,252 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Acompanhar pedido | Padoca da Yas Galeno
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'loja/css/site.css' %}"
+    >
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="container cabecalho-conteudo">
+
+            <a
+                class="marca"
+                href="{% url 'loja:inicio' %}"
+            >
+                <span class="marca-simbolo">P</span>
+
+                <span class="marca-texto">
+                    <strong>Padoca</strong>
+                    <small>da Yas Galeno</small>
+                </span>
+            </a>
+
+            <nav
+                class="navegacao"
+                aria-label="Navegação principal"
+            >
+                <a href="{% url 'loja:inicio' %}">
+                    Início
+                </a>
+
+                <a href="{% url 'loja:catalogo' %}">
+                    Produtos
+                </a>
+
+                <a
+                    class="ativo"
+                    href="{% url 'loja:pedido_consulta' %}"
+                >
+                    Meu pedido
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main class="acompanhamento-pagina">
+
+        <div class="container">
+
+            <section class="acompanhamento-card">
+
+                <div class="acompanhamento-topo">
+
+                    <div>
+                        <span class="catalogo-etiqueta">
+                            Acompanhe sua retirada
+                        </span>
+
+                        <h1>
+                            Pedido {{ pedido.codigo }}
+                        </h1>
+                    </div>
+
+                    <span
+                        class="status-pedido
+                        status-{{ pedido.status }}"
+                    >
+                        {{ pedido.get_status_display }}
+                    </span>
+
+                </div>
+
+
+                <p class="acompanhamento-introducao">
+                    Consulte abaixo as informações atualizadas
+                    do seu pedido na Padoca.
+                </p>
+
+
+                <div class="acompanhamento-dados">
+
+                    <div>
+                        <span>Retirada</span>
+
+                        <strong>
+                            {{ pedido.data_retirada|date:"d/m/Y" }}
+                            às
+                            {{ pedido.horario_retirada|time:"H:i" }}
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Total</span>
+
+                        <strong>
+                            R$ {{ pedido.valor_total }}
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <section class="acompanhamento-itens">
+
+                    <h2>Itens do pedido</h2>
+
+                    {% for item in pedido.itens.all %}
+
+                        <div class="acompanhamento-item">
+
+                            <div>
+                                <strong>
+                                    {{ item.nome_produto }}
+                                </strong>
+
+                                <small>
+                                    {{ item.quantidade }}
+                                    × R$ {{ item.preco_unitario }}
+                                </small>
+                            </div>
+
+                            <span>
+                                R$ {{ item.subtotal }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </section>
+
+
+                <div class="acompanhamento-status">
+
+                    <h2>Andamento</h2>
+
+                    <div class="status-etapas">
+
+                        <div
+                            class="
+                                status-etapa
+                                {% if pedido.status == 'recebido' or pedido.status == 'preparando' or pedido.status == 'pronto' or pedido.status == 'retirado' %}
+                                    concluida
+                                {% endif %}
+                            "
+                        >
+                            <span>1</span>
+                            <strong>Recebido</strong>
+                        </div>
+
+                        <div
+                            class="
+                                status-etapa
+                                {% if pedido.status == 'preparando' or pedido.status == 'pronto' or pedido.status == 'retirado' %}
+                                    concluida
+                                {% endif %}
+                            "
+                        >
+                            <span>2</span>
+                            <strong>Em preparação</strong>
+                        </div>
+
+                        <div
+                            class="
+                                status-etapa
+                                {% if pedido.status == 'pronto' or pedido.status == 'retirado' %}
+                                    concluida
+                                {% endif %}
+                            "
+                        >
+                            <span>3</span>
+                            <strong>Pronto</strong>
+                        </div>
+
+                        <div
+                            class="
+                                status-etapa
+                                {% if pedido.status == 'retirado' %}
+                                    concluida
+                                {% endif %}
+                            "
+                        >
+                            <span>4</span>
+                            <strong>Retirado</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                {% if pedido.status == "cancelado" %}
+
+                    <div class="pedido-cancelado">
+
+                        <strong>
+                            Pedido cancelado
+                        </strong>
+
+                        <p>
+                            Este pedido foi marcado como cancelado.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="acompanhamento-acoes">
+
+                    <a
+                        class="botao botao-secundario"
+                        href="{% url 'loja:pedido_consulta' %}"
+                    >
+                        Consultar outro pedido
+                    </a>
+
+                    <a
+                        class="botao botao-principal"
+                        href="{% url 'loja:catalogo' %}"
+                    >
+                        Ver produtos
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
